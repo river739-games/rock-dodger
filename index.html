@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>Rock Dodger</title></head>
+<body style="background:#101018">
+<canvas id="game" width="480" height="320"></canvas>
+<script>
+const c = document.getElementById('game'), x = c.getContext('2d');
+let px = 230, rock = { x: 100, y: 0 };
+addEventListener('keydown', e => { if (e.code === 'ArrowLeft') px -= 24; if (e.code === 'ArrowRight') px += 24; });
+(function loop(){
+  x.fillStyle = '#101018'; x.fillRect(0,0,480,320);
+  rock.y = (rock.y + 4) % 320;
+  x.fillStyle = '#e63946'; x.fillRect(rock.x, rock.y, 20, 20);
+  x.fillStyle = '#f1fa8c'; x.fillRect(px, 290, 26, 14);
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
